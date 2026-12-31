@@ -2,8 +2,8 @@ name: 每日全球早报
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 8 * * *'  # UTC 00:00 = 北京时间 早8:00
-    - cron: '0 20 * * *' # UTC 12:00 = 北京时间 晚8:00
+    - cron: '0 0 * * *'  # UTC 00:00 = 北京时间 早8:00
+    - cron: '0 12 * * *' # UTC 12:00 = 北京时间 晚8:00
 
 jobs:
   run:
@@ -17,7 +17,7 @@ jobs:
           python-version: '3.10'
 
       - name: 安装依赖
-        run: pip install requests feedparser
+        run: pip install -r requirements.txt
 
       - name: 运行早报脚本
         env:
